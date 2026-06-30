@@ -1,0 +1,793 @@
+/* ============================================================
+   KIT CASINHAS DE PAPEL — style.css
+   CSS puro, mobile-first. Fonte: Poppins (Google Fonts).
+   ============================================================ */
+
+/* ---------- Import da fonte ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+/* ---------- Variáveis de cor (paleta) ---------- */
+:root {
+  --rosa-quente-1: #FF4D8D;
+  --rosa-quente-2: #FF1A6C;
+  --rosa-claro:    #FFF0F5;
+  --rosa-clarinho: #FFF5F9;
+  --verde-1:       #2DC78C;
+  --verde-2:       #25B07D;
+  --verde-escuro:  #075E54; /* header estilo WhatsApp */
+  --verde-balao:   #DCF8C6; /* balão de mensagem enviada (WhatsApp) */
+  --vermelho:      #FF5733;
+  --azul-bebe:     #6EC6FF;
+  --amarelo-ouro:  #FFC93C;
+  --texto-escuro:  #2a2a3a;
+  --texto-suave:   #5a5a6a;
+  --fundo-escuro:  #1a1a2e;
+  --branco:        #ffffff;
+  --sombra-suave:  0 10px 30px rgba(0, 0, 0, 0.08);
+  --sombra-card:   0 8px 24px rgba(0, 0, 0, 0.10);
+  --sombra-rosa:   0 12px 30px rgba(255, 26, 108, 0.30);
+}
+
+/* ---------- Reset básico ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--texto-escuro);
+  line-height: 1.6;
+  background: var(--branco);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Container utilitário ---------- */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ---------- Destaques de texto ---------- */
+.destaque-rosa     { color: var(--rosa-quente-1); }
+.destaque-vermelho { color: var(--vermelho); }
+
+/* ============================================================
+   BOTÕES CTA
+   ============================================================ */
+.btn {
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 50px;
+  padding: 18px 32px;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:hover  { transform: translateY(-3px); }
+.btn:active { transform: translateY(-1px); }
+
+/* Botão rosa (principal) */
+.btn-rosa {
+  background: linear-gradient(135deg, var(--rosa-quente-1), var(--rosa-quente-2));
+  color: var(--branco);
+  box-shadow: var(--sombra-rosa);
+}
+
+/* Botão verde (secundário) */
+.btn-verde {
+  background: linear-gradient(135deg, var(--verde-1), var(--verde-2));
+  color: var(--branco);
+  box-shadow: 0 12px 30px rgba(45, 199, 140, 0.30);
+}
+
+/* Botão outline / cinza */
+.btn-outline {
+  background: var(--branco);
+  color: var(--texto-suave);
+  border: 2px solid #d8d8e0;
+  box-shadow: none;
+}
+.btn-outline:hover {
+  border-color: var(--texto-suave);
+}
+
+.btn-bloco {
+  display: block;
+  width: 100%;
+}
+
+.btn-grande {
+  font-size: 1.15rem;
+  padding: 20px 36px;
+}
+
+/* Efeito de pulsação para os CTAs principais */
+@keyframes pulsar {
+  0%   { box-shadow: var(--sombra-rosa); }
+  50%  { box-shadow: 0 12px 40px rgba(255, 26, 108, 0.55); }
+  100% { box-shadow: var(--sombra-rosa); }
+}
+.pulsar { animation: pulsar 2s infinite; }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 8px 18px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge-verde {
+  background: linear-gradient(135deg, var(--verde-1), var(--verde-2));
+  color: var(--branco);
+  box-shadow: 0 6px 16px rgba(45, 199, 140, 0.25);
+}
+
+/* ============================================================
+   TÍTULOS DE SEÇÃO
+   ============================================================ */
+section {
+  padding: 60px 0;
+}
+
+.titulo-secao {
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.subtitulo-secao {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+/* ============================================================
+   SEÇÃO 0 — TOP BAR
+   ============================================================ */
+.topbar {
+  background: linear-gradient(135deg, var(--verde-1), var(--verde-2));
+  color: var(--branco);
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  padding: 8px 12px;
+}
+
+/* ============================================================
+   SEÇÃO 1 — HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, #ffffff 0%, var(--rosa-claro) 100%);
+  overflow: hidden;
+  padding: 50px 0 60px;
+}
+
+/* "Blobs" desfocados nos cantos */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  z-index: 0;
+}
+.hero::before { /* verde-menta canto superior esquerdo */
+  width: 320px;
+  height: 320px;
+  background: var(--verde-1);
+  top: -120px;
+  left: -100px;
+}
+.hero::after { /* rosa canto inferior direito */
+  width: 360px;
+  height: 360px;
+  background: var(--rosa-quente-1);
+  bottom: -140px;
+  right: -120px;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.hero-sub-card {
+  background: var(--branco);
+  border-radius: 20px;
+  box-shadow: var(--sombra-suave);
+  padding: 22px 24px;
+  max-width: 640px;
+  margin: 0 auto 28px;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+.hero-sub-card strong { color: var(--texto-escuro); }
+
+.hero-img {
+  border-radius: 20px;
+  box-shadow: var(--sombra-card);
+  margin: 0 auto 28px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.hero-cta-wrap {
+  text-align: center;
+}
+
+.badge-acesso {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  background: rgba(45, 199, 140, 0.12);
+  color: var(--verde-2);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  border-radius: 50px;
+}
+
+/* ============================================================
+   SEÇÃO 2 — DEPOIMENTOS (estilo WhatsApp)
+   ============================================================ */
+.depoimentos {
+  background: var(--rosa-clarinho);
+}
+
+.badge-topo {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 18px;
+}
+
+.grade-depoimentos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.card-whats {
+  background: var(--branco);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--sombra-card);
+}
+
+.whats-header {
+  background: var(--verde-escuro);
+  color: var(--branco);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.whats-foto {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ccc;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.whats-info { flex: 1; min-width: 0; }
+.whats-info .nome   { font-weight: 700; font-size: 0.95rem; }
+.whats-info .status { font-size: 0.75rem; opacity: 0.85; }
+.whats-acoes {
+  display: flex;
+  gap: 16px;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Corpo da conversa com padrão de fundo do WhatsApp */
+.whats-corpo {
+  background: #ECE5DD;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.balao {
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  position: relative;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+}
+.balao .hora {
+  display: block;
+  text-align: right;
+  font-size: 0.65rem;
+  color: #888;
+  margin-top: 2px;
+}
+/* Balão branco = suporte */
+.balao-suporte {
+  background: var(--branco);
+  align-self: flex-start;
+  border-top-left-radius: 2px;
+}
+/* Balão verde = cliente */
+.balao-cliente {
+  background: var(--verde-balao);
+  align-self: flex-end;
+  border-top-right-radius: 2px;
+}
+
+.whats-foto-crianca {
+  width: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  max-height: 200px;
+}
+
+/* ============================================================
+   SEÇÃO 3 — GALERIA
+   ============================================================ */
+.galeria { background: var(--branco); }
+.galeria .titulo-secao { color: var(--rosa-quente-2); }
+
+.galeria-scroll {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 10px 4px 24px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.galeria-scroll::-webkit-scrollbar { height: 8px; }
+.galeria-scroll::-webkit-scrollbar-thumb {
+  background: var(--rosa-quente-1);
+  border-radius: 50px;
+}
+
+.galeria-item {
+  position: relative;
+  flex: 0 0 80%;
+  max-width: 300px;
+  scroll-snap-align: center;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--sombra-card);
+}
+.galeria-item img { width: 100%; height: 240px; object-fit: cover; }
+.galeria-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 77, 141, 0.92);
+  color: var(--branco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 50px;
+}
+
+/* ============================================================
+   SEÇÃO 4 — BENEFÍCIOS
+   ============================================================ */
+.beneficios {
+  background: linear-gradient(160deg, var(--rosa-clarinho) 0%, var(--rosa-claro) 100%);
+}
+
+.grade-beneficios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.card-beneficio {
+  background: var(--branco);
+  border-radius: 20px;
+  box-shadow: var(--sombra-card);
+  padding: 30px 24px;
+  text-align: center;
+  border-bottom: 5px solid transparent;
+}
+.card-beneficio h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 16px 0 10px;
+}
+.card-beneficio p {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.icone-circulo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto;
+}
+.ico-rosa    { background: rgba(255, 77, 141, 0.15); }
+.ico-azul    { background: rgba(110, 198, 255, 0.20); }
+.ico-verde   { background: rgba(45, 199, 140, 0.18); }
+.ico-amarelo { background: rgba(255, 201, 60, 0.22); }
+
+.borda-rosa    { border-bottom-color: var(--rosa-quente-1); }
+.borda-azul    { border-bottom-color: var(--azul-bebe); }
+.borda-verde   { border-bottom-color: var(--verde-1); }
+.borda-amarelo { border-bottom-color: var(--amarelo-ouro); }
+
+/* ============================================================
+   SEÇÃO 5 — O QUE VOCÊ RECEBE
+   ============================================================ */
+.recebe { background: var(--branco); }
+
+.checklist {
+  max-width: 640px;
+  margin: 0 auto 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.checklist-item {
+  background: var(--branco);
+  border-radius: 14px;
+  box-shadow: var(--sombra-suave);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+}
+.checklist-item .check {
+  color: var(--verde-2);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.img-grande {
+  max-width: 640px;
+  margin: 0 auto;
+  border-radius: 20px;
+  box-shadow: var(--sombra-card);
+}
+
+/* ============================================================
+   SEÇÃO 6 — BÔNUS
+   ============================================================ */
+.bonus { background: var(--rosa-clarinho); }
+
+.grade-bonus {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.card-bonus {
+  position: relative;
+  background: var(--branco);
+  border-radius: 18px;
+  box-shadow: var(--sombra-card);
+  padding: 24px 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.card-bonus .bonus-ico {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+.card-bonus h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  padding-right: 70px;
+}
+.card-bonus .valor {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.card-bonus .valor s { color: var(--texto-suave); }
+.card-bonus .valor .gratis { color: var(--verde-2); font-weight: 700; }
+.card-bonus p { color: var(--texto-suave); font-size: 0.9rem; }
+
+.badge-gratis {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, var(--verde-1), var(--verde-2));
+  color: var(--branco);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   SEÇÃO 7 — PREÇOS / PLANOS
+   ============================================================ */
+.precos { background: var(--branco); }
+
+.grade-precos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  max-width: 860px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.card-preco {
+  position: relative;
+  background: var(--branco);
+  border-radius: 22px;
+  padding: 34px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.card-preco h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.card-preco .preco-sub {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+}
+.card-preco ul {
+  list-style: none;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-preco li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+.card-preco li .ic-ok { color: var(--verde-2); font-weight: 700; }
+.card-preco li .ic-no { color: #bbb; font-weight: 700; }
+.card-preco li.item-no { color: #aaa; }
+
+.preco-valor {
+  text-align: center;
+  margin: auto 0 22px;
+}
+.preco-valor .de {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+.preco-valor .de s { color: var(--texto-suave); }
+.preco-valor .label-por {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+.preco-valor .valor-grande {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--texto-escuro);
+  line-height: 1.1;
+}
+.preco-valor .economia {
+  display: block;
+  margin-top: 6px;
+  color: var(--verde-2);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Card básico */
+.card-basico {
+  border: 2px solid #e5e5ec;
+}
+
+/* Card VIP em destaque */
+.card-vip {
+  border: 3px solid var(--rosa-quente-1);
+  box-shadow: 0 18px 50px rgba(255, 26, 108, 0.25);
+}
+.card-vip .valor-grande { color: var(--rosa-quente-2); }
+
+.badge-mais-vendido {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--verde-1), var(--verde-2));
+  color: var(--branco);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 7px 22px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(45, 199, 140, 0.35);
+}
+
+/* ============================================================
+   SEÇÃO 8 — FAQ (Accordion)
+   ============================================================ */
+.faq { background: var(--rosa-clarinho); }
+
+.accordion {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.acc-item {
+  background: var(--branco);
+  border-radius: 14px;
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+}
+.acc-pergunta {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--texto-escuro);
+  text-align: left;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.acc-pergunta .seta {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+  color: var(--rosa-quente-1);
+  font-size: 1.2rem;
+}
+.acc-item.ativo .seta { transform: rotate(180deg); }
+
+.acc-resposta {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+.acc-resposta-inner {
+  padding: 0 22px 20px;
+}
+
+/* ============================================================
+   SEÇÃO 9 — GARANTIA
+   ============================================================ */
+.garantia { background: var(--branco); }
+.card-garantia {
+  max-width: 640px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, #ffffff, var(--rosa-clarinho));
+  border: 2px dashed var(--rosa-quente-1);
+  border-radius: 22px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: var(--sombra-suave);
+}
+.card-garantia .escudo { font-size: 3.5rem; margin-bottom: 12px; }
+.card-garantia h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.card-garantia p { color: var(--texto-suave); font-size: 1rem; }
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+.rodape {
+  background: var(--fundo-escuro);
+  color: #c7c7d1;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 0.85rem;
+}
+.rodape .aviso {
+  font-weight: 700;
+  color: #ffb3c8;
+  margin-bottom: 12px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.rodape .copy { opacity: 0.7; }
+
+/* ============================================================
+   RESPONSIVO — TABLET / DESKTOP
+   ============================================================ */
+@media (min-width: 768px) {
+  section { padding: 80px 0; }
+
+  .titulo-secao { font-size: 2.2rem; }
+  .hero { padding: 70px 0 80px; }
+  .hero h1 { font-size: 2.5rem; }
+
+  .grade-depoimentos { grid-template-columns: repeat(2, 1fr); }
+  .grade-beneficios  { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .grade-bonus       { grid-template-columns: repeat(2, 1fr); }
+  .grade-precos      { grid-template-columns: repeat(2, 1fr); }
+
+  .galeria-item { flex: 0 0 320px; }
+}
+
+@media (min-width: 1024px) {
+  .grade-depoimentos { grid-template-columns: repeat(4, 1fr); }
+}

@@ -1,0 +1,31 @@
+COLOQUE AQUI AS IMAGENS REAIS DO PRODUTO
+=========================================
+
+Enquanto não inserir as imagens, o site usa placeholders coloridos (placehold.co).
+Para trocar, basta salvar os arquivos abaixo NESTA pasta com EXATAMENTE estes nomes,
+e depois apagar a URL "https://placehold.co/..." correspondente no index.php
+(há um comentário "TROQUE A IMAGEM" em cada lugar).
+
+ARQUIVOS ESPERADOS (nome  ->  onde aparece  ->  tamanho sugerido):
+------------------------------------------------------------------
+hero-produto.jpg   -> Seção Hero (imagem principal)        -> 800 x 600
+kit-completo.jpg   -> Seção "O que você recebe"            -> 800 x 600
+
+galeria-1.jpg      -> Galeria (Casinha Trailer)            -> 600 x 480
+galeria-2.jpg      -> Galeria                              -> 600 x 480
+galeria-3.jpg      -> Galeria                              -> 600 x 480
+galeria-4.jpg      -> Galeria                              -> 600 x 480
+galeria-5.jpg      -> Galeria                              -> 600 x 480
+
+avatar-1.jpg       -> Depoimento 1 (foto perfil)           -> 80 x 80
+avatar-2.jpg       -> Depoimento 2                         -> 80 x 80
+avatar-3.jpg       -> Depoimento 3                         -> 80 x 80
+avatar-4.jpg       -> Depoimento 4                         -> 80 x 80
+
+depoimento-1.jpg   -> Foto criança no rodapé do card 1     -> 400 x 200
+depoimento-2.jpg   -> Foto criança no rodapé do card 2     -> 400 x 200
+depoimento-3.jpg   -> Foto criança no rodapé do card 3     -> 400 x 200
+depoimento-4.jpg   -> Foto criança no rodapé do card 4     -> 400 x 200
+
+DICA: use imagens .jpg compactadas (até ~200 KB cada) para o site carregar rápido.
+Para a imagem de compartilhamento (WhatsApp/Facebook), o ideal é hero-produto.jpg em 1200 x 630.

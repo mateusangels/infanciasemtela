@@ -1,0 +1,100 @@
+/* Fontes primeiro (regra CSS exige @import no topo) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* ============================================================
+   TEMA — paleta de cores e fontes do projeto (Tailwind v4)
+   Uso: bg-rosa, text-verde, font-display, etc.
+   ============================================================ */
+@theme {
+  --color-rosa: #FF4D8D;
+  --color-rosa-forte: #FF1A6C;
+  --color-rosa-claro: #FFF0F5;
+  --color-rosa-clarinho: #FFF5F9;
+  --color-creme: #FBF1CD;
+  --color-creme-claro: #FFFBEC;
+  --color-lavanda: #E7DEF7;
+  --color-menta: #CFF3E6;
+  --color-verde: #2DC78C;
+  --color-verde-escuro: #25B07D;
+  --color-verde-whats: #075E54;
+  --color-verde-balao: #DCF8C6;
+  --color-vermelho: #FF5733;
+  --color-azul-bebe: #6EC6FF;
+  --color-amarelo: #FFC93C;
+  --color-tinta: #2a2a3a;
+  --color-tinta-suave: #5a5a6a;
+  --color-fundo-escuro: #1a1a2e;
+
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-display);
+  color: var(--color-tinta);
+  /* Base creme quentinha (vibe paper-craft do print) — nada de branco duro */
+  background: var(--color-creme-claro);
+  overflow-x: hidden;
+}
+
+/* Halo pulsante para os CTAs principais (destaque forte) */
+@keyframes pulsar-rosa {
+  0%   { box-shadow: 0 12px 30px rgba(255, 26, 108, 0.35), 0 0 0 0 rgba(255, 26, 108, 0.45); }
+  50%  { box-shadow: 0 16px 50px rgba(255, 26, 108, 0.65), 0 0 0 12px rgba(255, 26, 108, 0); }
+  100% { box-shadow: 0 12px 30px rgba(255, 26, 108, 0.35), 0 0 0 0 rgba(255, 26, 108, 0); }
+}
+.pulsar { animation: pulsar-rosa 2s ease-in-out infinite; }
+
+/* Brilho que varre o botão de compra (shine), chamando o olhar */
+.brilho-cta { position: relative; overflow: hidden; isolation: isolate; }
+.brilho-cta::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -80%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  animation: brilho-varre 3.4s ease-in-out infinite;
+}
+@keyframes brilho-varre {
+  0%   { left: -80%; }
+  55%  { left: 130%; }
+  100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulsar { animation: none; }
+  .brilho-cta::after { animation: none; opacity: 0; }
+}
+
+/* Esconde a barra de rolagem horizontal da galeria mantendo o scroll */
+.scrollbar-rosa::-webkit-scrollbar { height: 8px; }
+.scrollbar-rosa::-webkit-scrollbar-thumb { background: var(--color-rosa); border-radius: 50px; }
+.scrollbar-rosa::-webkit-scrollbar-track { background: transparent; }
+
+/* Carrossel automático infinito dos depoimentos (marquee).
+   A lista é renderizada 2x; -50% volta exatamente ao início = loop sem emenda. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 55s linear infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation-duration: 120s; }
+}
+
+/* Raios girando atrás do selo de garantia */
+@keyframes girar { to { transform: rotate(360deg); } }
+.girar-lento { animation: girar 18s linear infinite; will-change: transform; }

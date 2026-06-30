@@ -1,0 +1,70 @@
+==========================================================
+ KIT CASINHAS DE PAPEL — COMO PUBLICAR NA HOSTINGER
+==========================================================
+
+ESTRUTURA DOS ARQUIVOS
+----------------------
+/
+├── index.php          (landing page principal)
+├── obrigado.php       (página pós-compra)
+└── assets/
+    ├── css/style.css
+    ├── js/main.js
+    └── images/        (coloque as fotos aqui — veja images/LEIA-ME.txt)
+
+
+PASSO 1 — EDITAR AS CONFIGURAÇÕES
+---------------------------------
+Abra o index.php e edite SOMENTE o bloco do topo:
+
+  $link_vip    = "..."   -> link do checkout do Pacote VIP
+  $link_basico = "..."   -> link do checkout do Pacote Básico
+  $pixel_meta  = "..."   -> ID do Pixel do Facebook (opcional)
+  $gtag_id     = "..."   -> ID do Google Analytics (opcional)
+
+No obrigado.php, edite:
+  $suporte_whatsapp = "https://wa.me/55SEUNUMERO"
+
+
+PASSO 2 — ENVIAR PARA A HOSTINGER
+---------------------------------
+Opção A (mais fácil) — Gerenciador de Arquivos:
+  1. Painel hPanel  ->  Arquivos  ->  Gerenciador de Arquivos
+  2. Entre na pasta  public_html
+  3. Faça upload de TODO o conteúdo desta pasta (index.php, obrigado.php e a pasta assets)
+     Dica: compacte tudo num .zip, suba e use "Extrair" dentro do public_html.
+
+Opção B — FTP (FileZilla):
+  1. Host: ftp.seudominio.com  | Usuário/Senha: os do hPanel (seção FTP)
+  2. Arraste os arquivos para a pasta  public_html
+
+Pronto! Acesse seu domínio. PHP já vem ativo na Hostinger (nada a instalar).
+
+
+PASSO 3 — CONFIGURAR O CHECKOUT
+-------------------------------
+Na sua plataforma de pagamento (ver recomendação abaixo):
+  - Crie o produto e gere os links de checkout (VIP e Básico)
+  - Cole os links no index.php ($link_vip / $link_basico)
+  - Defina a "página de obrigado" como:  https://seudominio.com/obrigado.php
+  - Configure a entrega automática do PDF por e-mail
+
+
+==========================================================
+ RECOMENDAÇÃO: MERCADO PAGO x KIWIFY
+==========================================================
+(Resumo — explicação completa foi dada na conversa)
+
+KIWIFY  -> RECOMENDADA para começar.
+  Feita para produto digital: entrega o PDF automática por e-mail,
+  checkout pronto, área de membros, recuperação de carrinho.
+  Taxa: ~8,99% + R$ 2,49 por venda (cartão/Pix iguais).
+
+MERCADO PAGO -> taxa MENOR, porém dá MAIS trabalho.
+  Pix ~0,99% e cartão à vista ~4,98%, mas NÃO entrega o PDF sozinho
+  (você precisa de uma automação/integração para enviar o arquivo).
+
+REGRA PRÁTICA:
+  - Quer simplicidade e entrega automática agora -> KIWIFY.
+  - Quer pagar menos taxa e vai vender muito no Pix, topando
+    montar a automação de entrega -> MERCADO PAGO.

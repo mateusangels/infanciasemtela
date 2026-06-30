@@ -1,0 +1,28 @@
+# ============================================================
+#  Hostinger (Apache/LiteSpeed) — SPA React Router + API PHP
+# ============================================================
+
+# Protege arquivos sensíveis do backend (segredo nunca é servido)
+<FilesMatch "^(config\.php|config\.example\.php|_bootstrap\.php|db\.php|entrega\.php)$">
+  Require all denied
+</FilesMatch>
+
+# Bloqueia o banco de dados do analytics (e arquivos auxiliares do SQLite)
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|sqlite-journal)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Não reescreve a API: deixa o PHP responder normalmente
+  RewriteRule ^api/ - [L]
+
+  # Se for um arquivo ou pasta que existe de verdade, serve direto
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Qualquer outra rota cai no index.html (React Router cuida)
+  RewriteRule ^ index.html [L]
+</IfModule>
